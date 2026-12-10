@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Atlas CSS · Aula de estilos</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="curso.js"></script>
+  <script defer src="aula.js"></script>
+</head>
+<body>
+  <header class="barra"><a href="#inicio" class="marca"><span aria-hidden="true">{ }</span> Atlas CSS</a><nav aria-label="Principal"><button id="abrir">Índice de lecciones</button><a href="#recursos">Videoteca</a></nav><output id="progreso"></output></header>
+  <main>
+    <section class="portada" id="inicio"><div><p class="etiqueta">AULA INTERACTIVA DE CSS</p><h1>Aprende CSS<br><em>en directo.</em></h1><p class="bajada">De tu primera regla a una interfaz adaptable. Estudia, escribe CSS y observa el resultado en el navegador.</p><button class="primario" id="continuar">Ir al laboratorio ↓</button></div><div class="arte" aria-hidden="true"><div class="lamina fondo"></div><div class="lamina media"></div><div class="lamina frente"><span>atlas.css</span><strong>{ }</strong><i></i><i></i><i></i></div></div></section>
+    <div class="ruta"><span><strong>200</strong> lecciones</span><span><strong>10</strong> módulos</span><span><strong>3</strong> niveles</span></div>
+    <section id="aula" aria-labelledby="titulo">
+      <div class="guia"><div class="meta"><span id="nivel"></span> <span id="posicion"></span></div><h2 id="titulo"></h2><p id="teoria"></p><h3>Tu ejercicio</h3><p id="reto"></p><details id="tutorial"><summary>Tutorial paso a paso</summary><ol id="pasos"></ol></details><details id="solucion"><summary>Consultar una solución</summary><pre id="respuesta"></pre></details></div>
+      <section class="laboratorio" aria-label="Laboratorio"><div class="herramientas"><h3>Laboratorio</h3><label>Ancho de vista <select id="ancho"><option value="100%">Automático</option><option value="240px">240 px</option><option value="375px">375 px</option><option value="540px">540 px</option></select></label></div><div class="paneles"><div class="editor"><div class="tabs"><button id="cssTab" aria-pressed="true">CSS</button><button id="htmlTab" aria-pressed="false">HTML</button></div><textarea id="codigo" spellcheck="false" aria-label="Editor de código"></textarea></div><div class="resultado"><div class="rotulo"><b></b> Vista en directo</div><div class="marco"><iframe id="vista" title="Resultado de tu código" sandbox=""></iframe></div></div></div><p id="estado" role="status"></p></section>
+      <div class="acciones"><button id="anterior">← Anterior</button><button id="hecha"></button><button id="siguiente">Siguiente →</button></div>
+    </section>
+    <section id="recursos"><p class="etiqueta">MATERIAL DE APOYO</p><h2>Videoteca y referencias</h2><div class="videos"><a href="https://www.youtube.com/watch?v=hrxjBqZWsb0" target="_blank" rel="noopener"><small>MIDULIVE · YOUTUBE ↗</small><strong>CSS desde cero</strong><span>Primeras reglas, selectores y modelo de caja.</span></a><a id="capitulo" target="_blank" rel="noopener"><small>MIDULIVE · YOUTUBE ↗</small><strong>Vídeo para este módulo</strong><span id="videoTema"></span></a><a href="https://www.youtube.com/watch?v=TlJbu0BMLaY" target="_blank" rel="noopener"><small>MIDULIVE · YOUTUBE ↗</small><strong>Curso completo de CSS</strong><span>Flexbox, Grid, transiciones y animaciones.</span></a></div><p class="refs">Para consultar <a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener">Referencia de MDN ↗</a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noopener">Tutorial de W3Schools ↗</a></p></section>
+  </main>
+  <dialog id="indice"><div class="cabIndice"><h2>Índice del curso</h2><button id="cerrar" aria-label="Cerrar índice">Cerrar ×</button></div><label for="buscar">Buscar por título, número o tema</label><input id="buscar" type="search" placeholder="Ej. pseudoclases, Grid, 042"><label for="filtro">Nivel</label><select id="filtro"><option>Todos</option><option>Inicial</option><option>Intermedio</option><option>Avanzado</option></select><p id="cuenta" aria-live="polite"></p><div id="listado"></div></dialog>
+</body></html>
