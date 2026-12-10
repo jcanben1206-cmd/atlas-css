@@ -4,13 +4,17 @@ const correccionCSS = (() => {
   const boton = document.getElementById("comprobar");
   const salida = document.getElementById("diagnostico");
   let version = 0;
+  let irALinea;
   function limpiar() {
     version++;
     salida.replaceChildren(); boton.disabled = false;
+    delete salida.dataset.tipo;
   }
   function editado() {
     version++; boton.disabled=false;
     if (salida.children.length && !salida.querySelector("small")) {
+      salida.dataset.tipo="anterior";
+      salida.querySelectorAll(".ir-linea").forEach(b=>b.disabled=true);
       const nota=document.createElement("small");
       nota.textContent="Has editado el código. Vuelve a comprobarlo para actualizar el resultado.";
       salida.prepend(nota,document.createElement("br"));
@@ -34,9 +38,10 @@ const correccionCSS = (() => {
       lista.push("Línea "+f.line+" · "+mensaje);
     }
     return lista.length ? ["Revisa la estructura del HTML.",lista.slice(0,5)] :
-      ["El HTML pasa las comprobaciones básicas.",["Se han revisado los cierres de etiquetas, los atributos repetidos y los identificadores duplicados."]];
+      ["El HTML pasa las comprobaciones básicas.",["Se han revisado los cierres de etiquetas, los atributos repetidos y los identificadores duplicados."],"acierto"];
   }
-  function mostrar(titulo, detalles = []) {
+  function mostrar(titulo, detalles = [], tipo="revisar") {
+    salida.dataset.tipo=tipo;
     const cabecera = document.createElement("strong");
     cabecera.textContent = titulo;
     salida.replaceChildren(cabecera);
@@ -44,8 +49,26 @@ const correccionCSS = (() => {
     const lista = document.createElement("ul");
     for (const texto of detalles) {
       const item = document.createElement("li"); item.textContent = texto; lista.append(item);
+      const linea=texto.match(/(?:^Línea |en la línea )(\d+)/);
+      if(linea){
+        const enlace=document.createElement("button");
+        enlace.type="button";enlace.className="ir-linea";enlace.textContent="Ir a línea "+linea[1];
+        enlace.onclick=()=>irALinea(Number(linea[1]));item.append(" ",enlace);
+      }
     }
     salida.append(lista);
+    if(tipo==="revisar" && salida.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      salida.animate([{opacity:.55,transform:"translateY(3px)"},{opacity:1,transform:"translateY(0)"}],{duration:180});
+    }
+    if(tipo==="acierto" && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const fiesta=document.createElement("span");fiesta.className="confeti";fiesta.setAttribute("aria-hidden","true");
+      for(let i=0;i<9;i++){
+        const pieza=document.createElement("i");pieza.style.setProperty("--x",(i-4)*12+"px");
+        pieza.style.setProperty("--y",(-22-Math.sin(i)*13)+"px");pieza.style.setProperty("--giro",(i*45)+"deg");
+        fiesta.append(pieza);
+      }
+      salida.append(fiesta);setTimeout(()=>fiesta.remove(),760);
+    }
   }
   function analizar(css) {
     const errores = [], pila = [], lineas = new Map(), propiedades = new Set(), pseudos = new Set();
@@ -178,20 +201,21 @@ const correccionCSS = (() => {
         }
       }
       if(avisos.length) return ["Hay diferencias con el objetivo.",avisos];
-      if(!comprobados && a.css===b.css && op.original.replace(/>\s+</g,"><")===op.html.replace(/>\s+</g,"><")) return ["Las reglas coinciden con la solución.",["Prueba la interacción o preferencia indicada para ver el efecto en la vista previa."]];
+      if(!comprobados && a.css===b.css && op.original.replace(/>\s+</g,"><")===op.html.replace(/>\s+</g,"><")) return ["Las reglas coinciden con la solución.",["Prueba la interacción o preferencia indicada para ver el efecto en la vista previa."],"acierto"];
       if(!comprobados) return ["La sintaxis es válida. Falta comprobar el efecto.",["Esta prueba no ha podido distinguir el resultado del estado inicial. Revisa el HTML y prueba la interacción o condición indicada en el enunciado."]];
-      return [op.clon ? "Los estilos comprobados coinciden con la referencia." : "Correcto en las comprobaciones del ejercicio.",[op.clon ? "Compara también los detalles de tu página con la captura ampliada." : "Has alcanzado el resultado de referencia para los elementos y estados comprobados."]];
+      return [op.clon ? "Los estilos comprobados coinciden con la referencia." : "Correcto en las comprobaciones del ejercicio.",[op.clon ? "¡Lo has conseguido! Compara los detalles con la captura ampliada." : "¡Bien hecho! Tu CSS consigue el resultado de referencia para los elementos y estados comprobados."],"acierto"];
     } finally {marco.remove();}
   }
   function conectar(obtener,volver) {
+    irALinea=volver;
     boton.onclick=async()=>{
       const turno=++version;
       boton.disabled=true; mostrar("Comprobando el código…");
-      try {const op=obtener(); const [titulo,detalles]=op.lenguaje==="html" ? comprobarHTML(op.html) : await evaluar(op); if(turno===version) mostrar(titulo,detalles);}
+      try {const op=obtener(); const resultado=op.lenguaje==="html" ? comprobarHTML(op.html) : await evaluar(op); if(turno===version) mostrar(...resultado);}
       catch {if(turno===version) mostrar("No se pudo completar esta comprobación.",["Tu código sigue en el editor. Revisa la estructura de las reglas y vuelve a intentarlo."]);}
       finally {if(turno===version) boton.disabled=false;}
     };
-    panel.querySelector("[data-editar]").onclick=volver;
+    panel.querySelector("[data-editar]").onclick=()=>volver();
   }
   function lenguaje(tipo) {
     limpiar();

@@ -1,0 +1,83 @@
+/* 1 · El enunciado precede a una mesa de trabajo de ancho completo. */
+#aula{grid-template-columns:minmax(0,1fr);gap:var(--s5);padding-block:var(--pad-hero) var(--s6)}
+#aula .guia{margin:0;min-width:0}.guia h2{font:400 clamp(2.4rem,4.5vw,4rem)/1.02 var(--display);letter-spacing:-.04em}
+.guia p{max-width:75ch;color:var(--muted)}.guia h3{margin-top:var(--s3)}
+@media(min-width:850px){
+ .guia{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:var(--s7);align-content:start}
+ .guia>.meta,.guia>h2,.guia>#teoria{grid-column:1}.guia>h2{grid-row:2}.guia>#teoria{grid-row:3/6}
+ .guia>h3{grid-column:2;grid-row:1;margin:0}.guia>#reto{grid-column:2;grid-row:2;margin:var(--s2) 0}
+ .guia>details{grid-column:2}.guia>details:first-of-type{grid-row:3}.guia>details:last-of-type{grid-row:4}
+}
+
+/* 2 · Chrome del laboratorio. El contenido de la vista conserva los colores del ejercicio. */
+.estudio{
+ --negro-ide:#24232b;--panel-ide:#1e1e1e;--texto-ide:#f3eefb;--linea-ide:#514c5a;
+ --verde-ide:#bce6ad;--lavanda-ide:#d1c5ff;--fondo-vista:#e6e2d9;--puntos:#c1bcb1;
+ --altura-ide:clamp(340px,51vh,580px);--reparto:50%;
+ min-width:0;container:mesa / inline-size;border:1px solid var(--line);border-radius:var(--radius);
+ background:var(--surface);color:var(--ink);box-shadow:var(--lift);overflow:hidden;
+}
+[data-theme=dark] .estudio{--fondo-vista:#393640;--puntos:#514e56}
+.barra-ide,.controles-ide,.nombre-ide,.estudio .herramientas,.mezclador{display:flex;align-items:center}
+.barra-ide{background:var(--negro-ide);color:var(--texto-ide);padding:var(--s2) var(--s4);justify-content:space-between;gap:var(--s2);flex-wrap:wrap}
+.nombre-ide,.controles-ide{gap:var(--s2);flex-wrap:wrap}
+.nombre-ide h3{margin:0;font:700 .88rem var(--sans)}
+.luces{display:inline-flex;gap:4px;margin-right:var(--s1)}.luces i{width:7px;height:7px;border-radius:50%;background:var(--lavanda-ide)}.luces i:nth-child(2){background:#ffad90}.luces i:last-child{background:var(--verde-ide)}
+.controles-ide button,.demo-accion{font:400 .74rem var(--code);color:var(--texto-ide);background:transparent;border:1px solid var(--linea-ide);border-radius:6px;padding:var(--s2)}
+.controles-ide button:hover,.controles-ide [aria-pressed=true]{background:var(--linea-ide);color:var(--texto-ide)}
+.estudio .herramientas{background:var(--surface);color:var(--ink);padding:var(--s2) var(--s4);gap:var(--s2);justify-content:space-between}
+.fichero-ide,.estudio .herramientas label,.estudio .rotulo,.mezclador{font:400 .74rem/1.5 var(--code)}
+.estudio .herramientas select{color:var(--ink);background:var(--surface);font:inherit}
+.estudio .paneles{position:relative;grid-template-columns:minmax(0,1fr);background:var(--negro-ide)}
+.estudio .editor{background:var(--panel-ide);min-width:0}
+.estudio .tabs{background:var(--negro-ide);border-bottom:1px solid var(--linea-ide);padding:0;gap:0;flex-wrap:wrap}
+.estudio .tabs button{border-right:1px solid var(--linea-ide);color:#c4becb;font:400 .78rem var(--code);padding:var(--s3) var(--s4)}
+.estudio .tabs [aria-pressed=true]{border-bottom-color:var(--lavanda-ide);background:var(--panel-ide);color:var(--texto-ide)}
+.estudio .tabs button:hover{background:#393640}
+.estudio :is(#codigo,#simple,#monacoClon,.editor-monaco),.laboratorio.estudio #vista,.laboratorio.estudio:has(.editor-monaco) #vista{height:var(--altura-ide)}
+.estudio .resultado{min-width:0;background:var(--fondo-vista)}
+.estudio .rotulo{background:var(--surface);color:var(--ink);border-block:1px solid var(--line);padding:var(--s3);font-weight:700}
+.estudio .marco{padding:var(--s3);overflow:auto;background-color:var(--fondo-vista);background-image:radial-gradient(var(--puntos) 1px,transparent 1px);background-size:12px 12px}
+.dispositivo{width:100%;margin-inline:auto;background:white;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 4px 10px #0001;transform-origin:top left}
+.estudio #vista{background:white;color-scheme:light}
+#divisor{display:none;position:relative;cursor:col-resize;touch-action:none;background:var(--negro-ide);border-inline:1px solid var(--linea-ide)}
+#divisor::after{content:"";position:absolute;inset:calc(50% - 18px) 3px auto;height:36px;border-radius:4px;background:var(--lavanda-ide)}
+#divisor:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.arrastrando iframe{pointer-events:none}
+@media(min-width:760px){.estudio .paneles{grid-template-columns:minmax(0,var(--reparto)) 11px minmax(0,1fr)}#divisor{display:block}}
+@container mesa (max-width:420px){.barra-ide{padding:var(--s2)}.estudio .herramientas{padding:var(--s2)}.estudio .tabs button{padding-inline:var(--s3)}}
+
+/* 3 · Revisión y retorno a la línea del editor. */
+.estudio #revision{padding:var(--s4)!important;border-top:1px solid var(--line)}
+.estudio #revision button{font:700 .83rem var(--sans);padding:var(--s2) var(--s3);border-radius:7px;line-height:1.4;margin-bottom:var(--s1)}
+.estudio #revision #comprobar{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.estudio #revision #comprobar:hover{background:var(--accent);color:var(--button-ink)}
+#diagnostico:not(:empty){position:relative;overflow:hidden;padding:var(--s3) var(--s4);border-left:3px solid var(--accent);border-radius:4px;background:var(--paper);color:var(--ink);font:400 .92rem/1.55 var(--sans)}
+#diagnostico[data-tipo=acierto]{border-color:#37824e;background:#e8f4e3;color:#193e24}
+[data-theme=dark] #diagnostico[data-tipo=acierto]{background:#24372c;color:#def3dd;border-color:#96dba9}
+#diagnostico[data-tipo=anterior]{border-color:var(--line)}
+#diagnostico ul{margin:.4em 0 0;padding-left:1.3em}#diagnostico small{color:var(--muted)}
+.estudio #revision .ir-linea{background:transparent;color:var(--secondary);border:none;padding:2px 3px;text-decoration:underline}
+.estudio :is(#aviso,#estado){margin:0;color:var(--muted);font:400 .73rem var(--code);padding:0 var(--s4) var(--s3)}
+.confeti{position:absolute;pointer-events:none;right:9%;bottom:20%}.confeti i{position:absolute;width:5px;height:8px;background:var(--accent);opacity:0}
+.confeti i:nth-child(3n){background:var(--secondary)}.confeti i:nth-child(3n+1){background:#37824e}
+
+/* 4 · Retos y modo concentración. */
+.estudio-reto .comparador{padding:var(--s3);margin:0;gap:var(--s3);background:var(--paper)}
+.estudio-reto #visor{position:relative}
+#superpuesta{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.mezclador{padding:var(--s2);flex-wrap:wrap;gap:var(--s2);color:var(--ink);background:var(--surface)}
+.mezclador input{min-width:65px;width:7rem;max-width:100%;accent-color:var(--secondary)}
+#taller .estudio-reto .editor{border-radius:0}
+.estudio:fullscreen,.estudio.ampliado{width:100%;height:100%;max-width:none;overflow:auto;--altura-ide:clamp(340px,59vh,840px);border:0;border-radius:0;background:var(--surface);padding-bottom:var(--s3)}
+.estudio.ampliado{position:fixed;inset:0;z-index:100}.estudio-abierto{overflow:hidden}
+.estudio:fullscreen .barra-ide,.estudio.ampliado .barra-ide{position:sticky;top:0;z-index:4}
+@media(max-width:620px){.estudio{--altura-ide:260px}.estudio .controles-ide{gap:var(--s1)}.estudio #revision{padding:var(--s3)!important}}
+@media(prefers-reduced-motion:no-preference){
+ .estudio button:not(.monaco-button){transition:transform var(--fast) var(--ease)}
+ .estudio button:not(:disabled):active{transform:translateY(1px)}
+ #diagnostico:not(:empty){animation:entrada-pista var(--medium) var(--ease) both}
+ .confeti i{animation:celebrar .68s var(--ease) forwards}
+ @keyframes entrada-pista{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes celebrar{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--giro))}}
+}

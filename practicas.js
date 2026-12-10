@@ -61,7 +61,7 @@ function cargarEditor() {
         emmetMonaco.emmetCSS(monaco);
       }
       porId("monacoClon").hidden = false;
-      editor = monaco.editor.create(porId("monacoClon"), {tabCompletion:"on",quickSuggestionsDelay:70,model:null,theme:"vs-dark",automaticLayout:true,
+      editor = monaco.editor.create(porId("monacoClon"), {fontFamily: "'IBM Plex Mono', Consolas, monospace", tabCompletion:"on",quickSuggestionsDelay:70,model:null,theme:"vs-dark",automaticLayout:true,
         minimap:{enabled:false},fontSize:14,lineHeight:22,autoIndent:"full",tabSize:4,insertSpaces:true,
         detectIndentation:false,scrollBeyondLastLine:false,wordWrap:"on",lineNumbersMinChars:2,
         bracketPairColorization:{enabled:true},guides:{indentation:true,bracketPairs:true}});
@@ -96,6 +96,7 @@ function navegar() {
   for (const id of ["referencia","grande"]) {
     porId(id).src = reto.foto; porId(id).alt = "Diseño objetivo de " + reto.nombre + ". " + reto.objetivo;
   }
+  porId("superpuesta").src=reto.foto;
   if (editor) modelos(); else { seleccionar("css"); cargarEditor(); }
   pintar(leer(reto.id)); ajustar();
 }
@@ -106,9 +107,10 @@ porId("ampliar").onclick = () => porId("zoom").showModal();
 porId("cerrarZoom").onclick = () => porId("zoom").close();
 correccionCSS.conectar(() => ({
   css:leer(reto.id), html:reto.html, meta:metasClones[reto.id], original:reto.html, base:"", clon:true
-}), () => {
+}), linea => {
   seleccionar("css");
-  if(editor) editor.focus(); else porId("simple").focus();
+  estudioAtlas.enfocar(editor,porId("simple"),linea);
 });
+estudioAtlas.iniciar(()=>({id:reto.id,html:reto.html,css:leer(reto.id)}));
 window.addEventListener("hashchange", navegar);
 catalogo(); navegar();

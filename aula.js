@@ -3,6 +3,7 @@ const el = id => document.getElementById(id);
 const lecciones = modulos.flatMap((modulo, m) => modulo.lessons.map((leccion, i) => ({
   ...leccion, modulo, m, i, numero: m * 20 + i + 1
 })));
+const baseEjercicio = "body{font:16px/1.45 system-ui,sans-serif;color:#302d37;margin:18px}button,input{font:inherit}";
 let actual, pestana = "css", borrador, memoria = {}, persistente = true;
 let editor, numeroEditor;
 const modelos = new Map();
@@ -37,7 +38,7 @@ function formatear(css) {
 }
 function vista() {
   const politica = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'";
-  const base = "body{font:16px/1.45 system-ui,sans-serif;color:#302d37;margin:18px}button,input{font:inherit}";
+  const base = baseEjercicio;
   el("vista").srcdoc = '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="' + politica + '"><style>' + base + '\n' + actual.modulo.base + '\n' + borrador.css.replace(/<\/style/gi,"<\\/style") + '</style><body>' + borrador.html + '</body></html>';
 }
 function pestaña(nombre) {
@@ -105,7 +106,7 @@ function iniciarEditor() {
       panel.className = "editor-monaco";
       campo.after(panel);
       editor = monaco.editor.create(panel, {
-        tabCompletion: "on", quickSuggestionsDelay: 70, model: null, theme: "vs-dark", automaticLayout: true,
+        fontFamily: "'IBM Plex Mono', Consolas, monospace", tabCompletion:"on", quickSuggestionsDelay: 70, model: null, theme: "vs-dark", automaticLayout: true,
         minimap: { enabled: false }, fontSize: 14, lineHeight: 22,
         tabSize: 4, insertSpaces: true, detectIndentation: false,
         autoIndent: "full", autoClosingBrackets: "always", autoClosingQuotes: "always",
@@ -148,6 +149,7 @@ function abrirLeccion(n) {
   el("nivel").textContent = m.level;
   el("posicion").textContent = numero(actual.numero) + " / 200 · " + m.name;
   el("titulo").textContent = actual.title;
+  document.querySelector(".fichero-ide").textContent = numero(actual.numero)+" / "+actual.title;
   el("teoria").textContent = actual.theory;
   el("reto").textContent = actual.goal;
   el("respuesta").textContent = formatear(actual.css);
@@ -206,7 +208,6 @@ el("cssTab").onclick = () => pestaña("css"); el("htmlTab").onclick = () => pest
 el("continuar").onclick = () => ir(actual.numero);
 el("anterior").onclick = () => ir(actual.numero-1);
 el("siguiente").onclick = () => ir(actual.numero+1);
-el("ancho").onchange = () => {el("vista").style.width = el("ancho").value};
 el("hecha").onclick = () => {
   memoria.hechas[actual.numero] = !memoria.hechas[actual.numero];
   progreso();guardar();
@@ -219,10 +220,11 @@ el("codigo").oninput = () => {
 };
 correccionCSS.conectar(() => ({
   css:borrador.css, html:borrador.html, lenguaje:pestana, meta:actual.css, original:actual.modulo.html,
-  base:"body{font:16px/1.45 system-ui,sans-serif;color:#302d37;margin:18px}button,input{font:inherit}\n"+actual.modulo.base
-}), () => {
-  if(editor) editor.focus(); else el("codigo").focus();
+  base:baseEjercicio+"\n"+actual.modulo.base
+}), linea => {
+  estudioAtlas.enfocar(editor,el("codigo"),linea);
 });
+estudioAtlas.iniciar(()=>({id:"leccion-"+actual.numero,html:borrador.html,css:"/* Estilos iniciales del ejercicio */\n"+baseEjercicio+"\n"+actual.modulo.base+"\n\n"+borrador.css}));
 window.addEventListener("hashchange",()=>ruta(false));
 ruta(true);
 iniciarEditor();
