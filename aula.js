@@ -13,8 +13,17 @@ try {
 } catch { persistente = false; }
 memoria.borradores ??= {};
 memoria.hechas ??= {};
-function guardar() {
-  try { localStorage.setItem("atlas-css-v1", JSON.stringify(memoria)); }
+function guardar(cambio="ultima") {
+  try {
+    const reciente=JSON.parse(localStorage.getItem("atlas-css-v1")||"null")||memoria;
+    if(cambio==="borrador"){
+      reciente.borradores??={};reciente.borradores[actual.numero]=borrador;
+    }else if(cambio==="hecha"){
+      reciente.hechas??={};reciente.hechas[actual.numero]=memoria.hechas[actual.numero];
+    }else reciente.ultima=actual.numero;
+    localStorage.setItem("atlas-css-v1", JSON.stringify(reciente));
+    memoria=reciente;memoria.borradores??={};memoria.hechas??={};
+  }
   catch { persistente = false; }
   el("estado").textContent = persistente ? "Cambios guardados en este navegador." : "Cambios disponibles durante esta sesión.";
 }
@@ -135,6 +144,7 @@ function progreso() {
   const hecha = !!memoria.hechas[actual.numero];
   el("hecha").textContent = hecha ? "✓ Completada" : "Marcar completada";
   el("hecha").setAttribute("aria-pressed", hecha);
+  rutaAtlas.actualizar(lecciones,memoria.hechas);
 }
 const capitulos = ["Introducción y primeras reglas","Modelo de caja","Pseudoclases y selectores","Estados interactivos","Distribución con Flexbox","Primeros pasos con Grid","Posicionamiento","Unidades relativas y absolutas","Animaciones y transiciones","La cascada"];
 function abrirLeccion(n) {
@@ -147,6 +157,7 @@ function abrirLeccion(n) {
     borrador.html = htmlInicial(m.html);
   }
   el("nivel").textContent = m.level;
+  el("nivel").dataset.nivel=m.level;
   el("posicion").textContent = numero(actual.numero) + " / 200 · " + m.name;
   el("titulo").textContent = actual.title;
   document.querySelector(".fichero-ide").textContent = numero(actual.numero)+" / "+actual.title;
@@ -165,6 +176,12 @@ function abrirLeccion(n) {
   el("videoTema").textContent = capitulos[actual.m] + " · Abrir en el minuto correspondiente.";
   el("anterior").disabled = actual.numero === 1;
   el("siguiente").disabled = actual.numero === lecciones.length;
+  for(const [id,paso,nombre] of [["anterior",-1,"Anterior"],["siguiente",1,"Siguiente"]]){
+    const btn=el(id), destino=lecciones[actual.numero-1+paso], titulo=document.createElement("strong"),detalle=document.createElement("span");
+    titulo.textContent=id==="anterior"?"← "+nombre:nombre+" →";
+    detalle.textContent=destino ? numero(destino.numero)+" · "+destino.title : (paso<0?"Inicio del curso":"Fin del curso");
+    btn.replaceChildren(titulo,detalle);btn.setAttribute("aria-keyshortcuts","Alt+Shift+Arrow"+(paso<0?"Left":"Right"));
+  }
   memoria.ultima = actual.numero;
   pestaña("css"); vista(); progreso(); guardar();
 }
@@ -177,10 +194,14 @@ function ruta(inicial) {
   const n = Number(location.hash.match(/^#leccion-(\d+)$/)?.[1]);
   if (n >= 1 && n <= lecciones.length) {
     abrirLeccion(n); el("aula").scrollIntoView();
+    if(!inicial){
+      el("titulo").focus({preventScroll:true});
+      if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelector(".guia").animate?.([{opacity:.55,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}],{duration:180});
+    }
   } else if (inicial) abrirLeccion(memoria.ultima || 1);
 }
 function indice() {
-  const buscado = clave(el("buscar").value.trim()), nivel = el("filtro").value;
+  const buscado = clave(el("buscar").value.trim()), nivel = el("filtro").querySelector('[aria-pressed="true"]').dataset.nivel;
   const lista = el("listado"); lista.replaceChildren(); let total = 0;
   for (const m of modulos) {
     const grupo = lecciones.filter(l => l.modulo === m && (nivel==="Todos" || nivel===m.level) &&
@@ -188,11 +209,16 @@ function indice() {
     if (!grupo.length) continue;
     total += grupo.length;
     const d = document.createElement("details"), s = document.createElement("summary");
-    s.textContent = m.name + " · " + grupo.length; d.append(s);
+    const modulo=grupo[0].m, etiqueta=document.createElement("small"),nombre=document.createElement("span");
+    etiqueta.className="nivel-tag";etiqueta.dataset.nivel=m.level;etiqueta.textContent=m.level;
+    nombre.textContent=m.name+" · "+grupo.length;
+    s.append(rutaAtlas.icono(modulo),nombre,etiqueta);
+    d.style.setProperty("--color-mod",rutaAtlas.colores[modulo]);d.style.setProperty("--orden",String(lista.childElementCount));d.append(s);
     d.open = !!buscado || m === actual.modulo;
     for (const l of grupo) {
       const enlace = document.createElement("a"); enlace.href = "#leccion-" + l.numero;
       enlace.textContent = numero(l.numero) + "   " + l.title + (memoria.hechas[l.numero] ? "  ✓" : "");
+      if(memoria.hechas[l.numero]){enlace.classList.add("terminada");enlace.setAttribute("aria-label",l.title+" · Completada");}
       if (l === actual) enlace.setAttribute("aria-current","page");
       enlace.onclick = ev => {ev.preventDefault();el("indice").close();ir(l.numero)};
       d.append(enlace);
@@ -203,20 +229,26 @@ function indice() {
 }
 el("abrir").onclick = () => {indice();el("indice").showModal();el("buscar").focus()};
 el("cerrar").onclick = () => el("indice").close();
-el("buscar").oninput = indice; el("filtro").onchange = indice;
+el("buscar").oninput = indice;
+el("filtro").onclick = e=>{
+  const btn=e.target.closest("[data-nivel]");if(!btn)return;
+  for(const c of el("filtro").querySelectorAll("button"))c.setAttribute("aria-pressed",c===btn);
+  indice();
+};
 el("cssTab").onclick = () => pestaña("css"); el("htmlTab").onclick = () => pestaña("html");
 el("continuar").onclick = () => ir(actual.numero);
 el("anterior").onclick = () => ir(actual.numero-1);
 el("siguiente").onclick = () => ir(actual.numero+1);
 el("hecha").onclick = () => {
   memoria.hechas[actual.numero] = !memoria.hechas[actual.numero];
-  progreso();guardar();
+  if(memoria.hechas[actual.numero])rutaAtlas.estudiar();
+  guardar("hecha");progreso();
 };
 el("codigo").oninput = () => {
   correccionCSS.editado();
   borrador[pestana] = el("codigo").value;
   memoria.borradores[actual.numero] = borrador;
-  vista();guardar();
+  rutaAtlas.estudiar();vista();guardar("borrador");
 };
 correccionCSS.conectar(() => ({
   css:borrador.css, html:borrador.html, lenguaje:pestana, meta:actual.css, original:actual.modulo.html,
@@ -226,5 +258,14 @@ correccionCSS.conectar(() => ({
 });
 estudioAtlas.iniciar(()=>({id:"leccion-"+actual.numero,html:borrador.html,css:"/* Estilos iniciales del ejercicio */\n"+baseEjercicio+"\n"+actual.modulo.base+"\n\n"+borrador.css}));
 window.addEventListener("hashchange",()=>ruta(false));
+window.addEventListener("storage",e=>{
+  if(e.key!=="atlas-css-v1"||!e.newValue)return;
+  try{const nueva=JSON.parse(e.newValue);memoria.hechas=nueva.hechas||{};memoria.borradores=nueva.borradores||{};progreso();if(el("indice").open)indice();}catch{}
+});
+document.addEventListener("keydown",e=>{
+  if(e.defaultPrevented||!e.altKey||!e.shiftKey||e.ctrlKey||e.metaKey||el("indice").open||document.fullscreenElement||document.querySelector(".estudio.ampliado"))return;
+  if(e.target.closest?.("input,textarea,select,[contenteditable=true],.monaco-editor"))return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();ir(actual.numero+(e.key==="ArrowLeft"?-1:1));}
+});
 ruta(true);
 iniciarEditor();

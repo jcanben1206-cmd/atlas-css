@@ -9,6 +9,7 @@ function leer(id) {
   catch { return ""; }
 }
 function guardar(css) {
+  rutaAtlas.estudiar();
   correccionCSS.editado();
   escritos.set(reto.id, css);
   try {
