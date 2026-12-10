@@ -9,6 +9,7 @@ function leer(id) {
   catch { return ""; }
 }
 function guardar(css) {
+  correccionCSS.editado();
   escritos.set(reto.id, css);
   try {
     localStorage.setItem("atlas-clon-css-" + reto.id, css);
@@ -81,6 +82,7 @@ function catalogo() {
   }
 }
 function navegar() {
+  correccionCSS.limpiar();
   const elegido = retos.find(r => "#" + r.id === location.hash);
   porId("catalogo").hidden = !!elegido; porId("taller").hidden = !elegido;
   if (porId("zoom").open) porId("zoom").close();
@@ -102,5 +104,11 @@ porId("estilo").onclick = () => seleccionar("css");
 porId("plantilla").onclick = () => seleccionar("html");
 porId("ampliar").onclick = () => porId("zoom").showModal();
 porId("cerrarZoom").onclick = () => porId("zoom").close();
+correccionCSS.conectar(() => ({
+  css:leer(reto.id), html:reto.html, meta:metasClones[reto.id], original:reto.html, base:"", clon:true
+}), () => {
+  seleccionar("css");
+  if(editor) editor.focus(); else porId("simple").focus();
+});
 window.addEventListener("hashchange", navegar);
 catalogo(); navegar();

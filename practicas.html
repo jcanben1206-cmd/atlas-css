@@ -8,7 +8,10 @@
   <link rel="stylesheet" href="practicas.css">
   <script defer src="retos.js"></script>
   <script defer src="emmet-5.7.0.js"></script>
-  <script defer src="practicas.js?v=emmet1"></script>
+  <script defer src="metas-clones.js"></script>
+  <script defer src="csstree-3.1.js"></script>
+  <script defer src="correccion.js"></script>
+  <script defer src="practicas.js?v=revision1"></script>
 </head>
 <body>
   <header class="barra"><a href="./" class="marca"><span aria-hidden="true">{ }</span> Atlas CSS</a><nav aria-label="Principal"><a href="./">Lecciones</a><a href="#catalogo">Índice de prácticas</a></nav></header>
@@ -29,7 +32,7 @@
         <section><header><h2>Tu resultado</h2><span>En directo</span></header><div id="visor"><iframe sandbox="" title="Tu página con el CSS que escribes" id="salida" width="680" height="430"></iframe></div></section>
       </div>
       <div class="editor"><div class="tabs"><button id="estilo" aria-pressed="true">estilos.css</button><button id="plantilla" aria-pressed="false">index.html · solo lectura</button></div><textarea id="simple" spellcheck="false" aria-label="Editor de CSS"></textarea><div id="monacoClon" hidden></div></div>
-      <details class="ayuda-emmet"><summary>Cómo autocompletar código</summary><p>Dentro de una regla CSS, escribe <code>p16</code> para obtener <code>padding: 16px;</code>. Pulsa <kbd>Ctrl</kbd> + <kbd>Espacio</kbd> para ver las sugerencias y <kbd>Tab</kbd> para aceptar la seleccionada.</p></details><p id="aviso" role="status"></p>
+      <section id="revision" aria-label="Corrección de CSS" style="padding:12px"><button type="button" id="comprobar">Comprobar CSS</button> <button type="button" data-editar>Volver a mi CSS</button><div id="diagnostico" role="status" aria-live="polite" style="margin-top:8px;overflow-wrap:anywhere"></div></section><p id="aviso" role="status"></p>
     </section>
   </main>
   <dialog id="zoom"><header><h2>Captura de referencia</h2><button id="cerrarZoom">Cerrar ×</button></header><img id="grande" width="680" height="430" alt=""></dialog>

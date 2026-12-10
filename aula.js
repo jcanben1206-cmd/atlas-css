@@ -41,6 +41,7 @@ function vista() {
   el("vista").srcdoc = '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="' + politica + '"><style>' + base + '\n' + actual.modulo.base + '\n' + borrador.css.replace(/<\/style/gi,"<\\/style") + '</style><body>' + borrador.html + '</body></html>';
 }
 function pestaña(nombre) {
+  if(pestana!==nombre) correccionCSS.lenguaje(nombre);
   pestana = nombre;
   el("cssTab").setAttribute("aria-pressed", nombre === "css");
   el("htmlTab").setAttribute("aria-pressed", nombre === "html");
@@ -136,6 +137,7 @@ function progreso() {
 }
 const capitulos = ["Introducción y primeras reglas","Modelo de caja","Pseudoclases y selectores","Estados interactivos","Distribución con Flexbox","Primeros pasos con Grid","Posicionamiento","Unidades relativas y absolutas","Animaciones y transiciones","La cascada"];
 function abrirLeccion(n) {
+  correccionCSS.limpiar();
   actual = lecciones[n-1] || lecciones[0];
   const m = actual.modulo;
   const guardado = memoria.borradores[actual.numero];
@@ -210,10 +212,17 @@ el("hecha").onclick = () => {
   progreso();guardar();
 };
 el("codigo").oninput = () => {
+  correccionCSS.editado();
   borrador[pestana] = el("codigo").value;
   memoria.borradores[actual.numero] = borrador;
   vista();guardar();
 };
+correccionCSS.conectar(() => ({
+  css:borrador.css, html:borrador.html, lenguaje:pestana, meta:actual.css, original:actual.modulo.html,
+  base:"body{font:16px/1.45 system-ui,sans-serif;color:#302d37;margin:18px}button,input{font:inherit}\n"+actual.modulo.base
+}), () => {
+  if(editor) editor.focus(); else el("codigo").focus();
+});
 window.addEventListener("hashchange",()=>ruta(false));
 ruta(true);
 iniciarEditor();
