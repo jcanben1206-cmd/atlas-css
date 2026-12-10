@@ -4,6 +4,9 @@ const lecciones = modulos.flatMap((modulo, m) => modulo.lessons.map((leccion, i)
   ...leccion, modulo, m, i, numero: m * 20 + i + 1
 })));
 let actual, pestana = "css", borrador, memoria = {}, persistente = true;
+let editor, numeroEditor;
+const modelos = new Map();
+const estadosEditor = new Map();
 try {
   memoria = JSON.parse(localStorage.getItem("atlas-css-v1") || "{}") || {};
 } catch { persistente = false; }
@@ -43,6 +46,82 @@ function pestaña(nombre) {
   el("htmlTab").setAttribute("aria-pressed", nombre === "html");
   el("codigo").value = borrador[nombre];
   el("codigo").setAttribute("aria-label", "Editor de " + nombre.toUpperCase());
+  if (editor) mostrarArchivo(nombre);
+}
+function htmlInicial(fragmento) {
+  let profundidad = 0;
+  return fragmento.replace(/>\s*</g, ">\n<").split("\n").map(linea => {
+    if (/^<\//.test(linea)) profundidad = Math.max(0, profundidad - 1);
+    const texto = "    ".repeat(profundidad) + linea;
+    if (/^<[\w-]+(?:\s[^>]*)?>$/.test(linea) && !/^<(?:input|br|hr|img)\b/i.test(linea)) profundidad++;
+    return texto;
+  }).join("\n");
+}
+function mostrarArchivo(lenguaje) {
+  const anterior = editor.getModel();
+  if (anterior) estadosEditor.set(anterior.uri.toString(), editor.saveViewState());
+  if (numeroEditor !== actual.numero) {
+    editor.setModel(null);
+    for (const modelo of modelos.values()) modelo.dispose();
+    modelos.clear();
+    estadosEditor.clear();
+    numeroEditor = actual.numero;
+  }
+  if (!modelos.has(lenguaje)) {
+    const archivo = lenguaje === "html" ? "index.html" : "estilos.css";
+    const uri = monaco.Uri.parse("file:///leccion-" + actual.numero + "/" + archivo);
+    const modelo = monaco.editor.createModel(borrador[lenguaje], lenguaje, uri);
+    modelo.updateOptions({ tabSize: 4, insertSpaces: true });
+    modelos.set(lenguaje, modelo);
+  }
+  const modelo = modelos.get(lenguaje);
+  editor.setModel(modelo);
+  const estado = estadosEditor.get(modelo.uri.toString());
+  if (estado) editor.restoreViewState(estado);
+  editor.updateOptions({ ariaLabel: "Editor de " + lenguaje.toUpperCase() });
+}
+function iniciarEditor() {
+  const base = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/";
+  const loader = document.createElement("script");
+  loader.src = base + "vs/loader.js";
+  const fallo = () => { el("estado").textContent = "Monaco no ha podido cargar. Puedes seguir escribiendo en el editor básico."; };
+  loader.onerror = fallo;
+  loader.onload = () => {
+    window.MonacoEnvironment = {
+      getWorkerUrl() {
+        const inicio = "self.MonacoEnvironment={baseUrl:" + JSON.stringify(base) + "};importScripts(" + JSON.stringify(base + "vs/base/worker/workerMain.js") + ");";
+        return "data:text/javascript;charset=utf-8," + encodeURIComponent(inicio);
+      }
+    };
+    window.require.config({ paths: { vs: base + "vs" }, "vs/nls": { availableLanguages: { "*": "es" } } });
+    window.require(["vs/editor/editor.main"], () => {
+      const campo = el("codigo");
+      const panel = document.createElement("div");
+      panel.className = "editor-monaco";
+      campo.after(panel);
+      editor = monaco.editor.create(panel, {
+        model: null, theme: "vs-dark", automaticLayout: true,
+        minimap: { enabled: false }, fontSize: 14, lineHeight: 22,
+        tabSize: 4, insertSpaces: true, detectIndentation: false,
+        autoIndent: "full", autoClosingBrackets: "always", autoClosingQuotes: "always",
+        guides: { indentation: true, bracketPairs: true }, bracketPairColorization: { enabled: true },
+        lineNumbersMinChars: 2, folding: true, glyphMargin: false, scrollBeyondLastLine: false,
+        fixedOverflowWidgets: true, wordWrap: "on", padding: { top: 10, bottom: 10 }
+      });
+      mostrarArchivo(pestana);
+      campo.hidden = true;
+      el("cssTab").textContent = "estilos.css";
+      el("htmlTab").textContent = "index.html";
+      editor.onDidChangeModelContent(() => {
+        const modelo = editor.getModel();
+        if (modelo && modelo === modelos.get(pestana)) {
+          campo.value = modelo.getValue();
+          campo.oninput();
+        }
+      });
+    }, fallo);
+  };
+  document.head.append(loader);
 }
 function progreso() {
   const cuenta = lecciones.filter(l => memoria.hechas[l.numero]).length;
@@ -56,7 +135,7 @@ function abrirLeccion(n) {
   actual = lecciones[n-1] || lecciones[0];
   const m = actual.modulo;
   const guardado = memoria.borradores[actual.numero];
-  borrador = guardado || {css:"/* Escribe tu CSS aquí */\n",html:m.html.replace(/></g,">\n<")};
+  borrador = guardado || {css:"/* Escribe tu CSS aquí */\n",html:htmlInicial(m.html)};
   el("nivel").textContent = m.level;
   el("posicion").textContent = numero(actual.numero) + " / 200 · " + m.name;
   el("titulo").textContent = actual.title;
@@ -130,3 +209,4 @@ el("codigo").oninput = () => {
 };
 window.addEventListener("hashchange",()=>ruta(false));
 ruta(true);
+iniciarEditor();
