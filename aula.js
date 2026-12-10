@@ -136,6 +136,9 @@ function abrirLeccion(n) {
   const m = actual.modulo;
   const guardado = memoria.borradores[actual.numero];
   borrador = guardado || {css:"/* Escribe tu CSS aquí */\n",html:htmlInicial(m.html)};
+  if (guardado && guardado.html === m.html.replace(/></g, ">\n<")) {
+    borrador.html = htmlInicial(m.html);
+  }
   el("nivel").textContent = m.level;
   el("posicion").textContent = numero(actual.numero) + " / 200 · " + m.name;
   el("titulo").textContent = actual.title;
