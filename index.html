@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#f7f5ef">
   <title>Atlas CSS · Aula de estilos</title>
   <link rel="stylesheet" href="estilos.css?v=monaco1">
+  <link rel="stylesheet" href="portada.css?v=fase1">
+  <script src="portada.js?v=fase1"></script>
   <script defer src="curso.js"></script>
   <script defer src="emmet-5.7.0.js"></script>
   <script defer src="csstree-3.1.js"></script>
@@ -14,10 +16,25 @@
   <script defer src="aula.js?v=revision1"></script>
 </head>
 <body>
-  <header class="barra"><a href="#inicio" class="marca"><span aria-hidden="true">{ }</span> Atlas CSS</a><nav aria-label="Principal"><button id="abrir">Índice de lecciones</button><a href="practicas.html">Clona la página</a><a href="#recursos">Videoteca</a></nav><output id="progreso"></output></header>
+  <header class="barra atlas-bar"><a class="salto" href="#aula">Saltar al contenido</a><div class="bar-interior"><a href="#inicio" class="marca"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="currentColor"/><g stroke="var(--logo-line)" stroke-width="2.2" stroke-linejoin="round"><path d="m6 12 10-5 10 5-10 5z"/><path d="m6 17 10 5 10-5M6 22l10 5 10-5"/></g></svg>Atlas CSS</a><nav aria-label="Principal"><button id="abrir" type="button">Índice de lecciones</button><a href="practicas.html">Clona la página</a><a href="#recursos">Videoteca</a></nav><div class="bar-acciones"><output id="progreso" aria-label="Progreso del curso"></output><button id="cambia-tema" class="tema-btn" type="button" aria-label="Tema oscuro" aria-pressed="false" title="Cambiar tema"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"/></svg></button></div></div><div class="lectura" aria-hidden="true"><i></i></div></header>
   <main>
-    <section class="portada" id="inicio"><div><p class="etiqueta">AULA INTERACTIVA DE CSS</p><h1>Aprende CSS<br><em>en directo.</em></h1><p class="bajada">De tu primera regla a una interfaz adaptable. Estudia, escribe CSS y observa el resultado en el navegador.</p><button class="primario" id="continuar">Ir al laboratorio ↓</button></div><div class="arte" aria-hidden="true"><div class="lamina fondo"></div><div class="lamina media"></div><div class="lamina frente"><span>atlas.css</span><strong>{ }</strong><i></i><i></i><i></i></div></div></section>
-    <div class="ruta"><span><strong>200</strong> lecciones</span><span><strong>10</strong> módulos</span><span><strong>3</strong> niveles</span></div>
+    <section id="inicio" class="atlas-portada" aria-labelledby="titular">
+      <div class="presentacion"><p class="rotulo-curso"><i aria-hidden="true"></i> Aula interactiva de CSS</p>
+        <h1 id="titular">Aprende CSS<br><em>en directo.</em></h1>
+        <p class="entradilla">De tu primera regla a una interfaz adaptable. Escribe el código y mira cómo cambia tu página.</p>
+        <button class="accion-portada" id="continuar">Ir al laboratorio <span aria-hidden="true">↗</span></button>
+      </div>
+      <figure class="demo-atlas" aria-label="Demostración de CSS que cambia una tarjeta">
+        <div class="lienzo"><div class="tarjeta-demo"><div class="ondas" aria-hidden="true"></div><strong>Forma<span>.</span></strong></div></div>
+        <figcaption class="demo-titulo"><span><i aria-hidden="true">{ }</i> tarjeta.css</span><button id="repetir-demo" type="button" aria-label="Repetir demostración" title="Repetir demostración">↻</button></figcaption>
+        <div class="demo-codigo" aria-hidden="true"><div><b>1</b><code>.tarjeta {</code></div><div><b>2</b><code data-regla="background">  background: #ff6845;</code></div><div><b>3</b><code data-regla="border-radius">  border-radius: 22px;</code></div><div><b>4</b><code data-regla="transform">  transform: rotate(-6deg);</code></div><div><b>5</b><code>}</code></div></div><span class="solo-lector">La regla CSS cambia el fondo a coral, redondea las esquinas y gira la tarjeta seis grados.</span>
+      </figure>
+    </section>
+    <div class="cifras" aria-label="Contenido del curso">
+      <div><strong data-cifra="200" aria-hidden="true">200</strong><span class="solo-lector">200 </span><span>lecciones</span></div>
+      <div><strong data-cifra="10" aria-hidden="true">10</strong><span class="solo-lector">10 </span><span>módulos</span></div>
+      <div><strong data-cifra="3" aria-hidden="true">3</strong><span class="solo-lector">3 </span><span>niveles</span></div>
+    </div>
     <section id="aula" aria-labelledby="titulo">
       <div class="guia"><div class="meta"><span id="nivel"></span> <span id="posicion"></span></div><h2 id="titulo"></h2><p id="teoria"></p><h3>Tu ejercicio</h3><p id="reto"></p><details id="tutorial"><summary>Tutorial paso a paso</summary><ol id="pasos"></ol></details><details id="solucion"><summary>Consultar una solución</summary><pre id="respuesta"></pre></details></div>
       <section class="laboratorio" aria-label="Laboratorio"><div class="herramientas"><h3>Laboratorio</h3><label>Ancho de vista <select id="ancho"><option value="100%">Automático</option><option value="240px">240 px</option><option value="375px">375 px</option><option value="540px">540 px</option></select></label></div><div class="paneles"><div class="editor"><div class="tabs"><button id="cssTab" aria-pressed="true">CSS</button><button id="htmlTab" aria-pressed="false">HTML</button></div><textarea id="codigo" spellcheck="false" aria-label="Editor de código"></textarea></div><div class="resultado"><div class="rotulo"><b></b> Vista en directo</div><div class="marco"><iframe id="vista" title="Resultado de tu código" sandbox=""></iframe></div></div></div><section id="revision" aria-label="Corrección del código" style="padding:12px"><button type="button" id="comprobar">Comprobar CSS</button> <button type="button" data-editar>Volver a mi CSS</button><div id="diagnostico" role="status" aria-live="polite" style="margin-top:8px;overflow-wrap:anywhere"></div></section><p id="estado" role="status"></p></section>

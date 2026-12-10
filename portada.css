@@ -1,0 +1,95 @@
+/* Tipos locales: las licencias acompañan a los archivos WOFF2. */
+@font-face{font-family:Instrument Serif;src:url(instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Instrument Serif;src:url(instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:DM Sans;src:url(dm-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DM Sans;src:url(dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:IBM Plex Mono;src:url(ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+
+/* 1. Paleta, escala y movimiento. Los colores de la demostración reproducen su CSS. */
+@layer atlas-tokens {
+  :root{
+    --paper:#f8f5ed;--surface:#fffdf7;--ink:#221f1c;--muted:#58534c;--line:#cfc8ba;
+    --accent:#b6381b;--secondary:#5143bd;--focus:#5543c2;--logo-line:#fff8e9;
+    --proof:#ff6845;--proof-ink:#261e19;--canvas:#e0dcf9;--grid:#bdb5de;--base-card:#f8eaca;
+    --terminal:#24232b;--terminal-ink:#efeafc;--syntax:#c4edb9;--numbers:#b2aabd;--terminal-line:#49444f;
+    --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--s7:3rem;
+    --gutter:clamp(1rem,5vw,5rem);--pad-hero:clamp(2rem,4.7vw,5rem);--radius:.85rem;--pill:100vmax;
+    --lift:0 12px 30px -16px #26202355;--fast:160ms;--medium:280ms;--ease:cubic-bezier(.2,.7,.25,1);
+    --display:"Instrument Serif",Georgia,serif;--sans:"DM Sans","Segoe UI",sans-serif;--code:"IBM Plex Mono",Consolas,monospace;
+    --header-block:7rem;--measure:1200px;--button-ink:#fffdf7;
+  }
+  :root[data-theme=dark]{
+    --paper:#191a1e;--surface:#24252c;--ink:#f6f1e7;--muted:#c0b9ad;--line:#4e4b51;
+    --accent:#ff9173;--secondary:#b8abff;--focus:#d6c6ff;--logo-line:#211c19;--button-ink:#241912;
+    --canvas:#353146;--grid:#534c68;--lift:0 14px 34px -18px #000b;
+  }
+}
+:root{--papel:var(--paper);--tinta:var(--ink);--borde:var(--line);--morado:var(--secondary);--mono:var(--code)}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink)}
+:where(main) :where(a,button,summary,input,select):focus-visible,.atlas-bar :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.solo-lector,.salto:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.salto:focus{position:absolute;z-index:5;top:var(--s2);left:var(--s2);background:var(--surface);padding:var(--s2)}
+main{width:min(calc(100% - var(--gutter)*2),var(--measure))}
+html{scroll-padding-top:var(--header-block)}
+#aula{scroll-margin:var(--s3)}
+
+/* 2. Cabecera y lectura. Fondo opaco de reserva, cristal donde se admite. */
+.atlas-bar{display:block;position:sticky;z-index:15;top:0;padding:0;background:var(--paper);border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(12px)) and (background:color-mix(in srgb,white,transparent)){
+ .atlas-bar{background:color-mix(in srgb,var(--paper) 89%,transparent);backdrop-filter:blur(14px)}
+}
+.bar-interior{max-width:var(--measure);width:calc(100% - var(--gutter)*2);margin:auto;display:grid;grid-template-columns:1fr auto;align-items:center;padding:var(--s2) 0;gap:var(--s1) var(--s3)}
+.atlas-bar .marca{display:inline-flex;align-items:center;gap:var(--s2);font:700 clamp(1.05rem,2vw,1.35rem) var(--sans);letter-spacing:-.06em;width:fit-content}
+.atlas-bar nav{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;gap:var(--s1)}
+.atlas-bar nav :is(a,button){font:700 clamp(.73rem,1.6vw,.88rem)/1.2 var(--sans);padding:var(--s2) var(--s1);border:0;background:transparent;color:var(--ink);text-decoration:none}
+.atlas-bar nav :is(a,button):hover{color:var(--accent);text-decoration:underline;text-underline-offset:.35em}
+.bar-acciones{display:flex;align-items:center;gap:var(--s3)}.atlas-bar #progreso{font:400 clamp(.58rem,1vw,.72rem) var(--code);color:var(--muted)}
+.tema-btn,.demo-titulo button{display:inline-grid;place-items:center;min-width:36px;min-height:36px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink)}
+.lectura{height:3px;position:absolute;inset:auto 0 -2px;pointer-events:none}.lectura i{display:block;background:var(--accent);width:100%;height:100%;transform-origin:left;transform:scaleX(0)}
+@media(min-width:740px){.bar-interior{grid-template-columns:auto 1fr auto;gap:var(--s6);padding:var(--s3) 0}.atlas-bar nav{grid-column:auto;grid-row:auto;justify-content:flex-start;gap:var(--s4)}}
+
+/* 3. Portada y muestra de composición tipográfica. */
+.atlas-portada{display:grid;gap:var(--s6);align-items:center;padding:var(--pad-hero) 0}
+.rotulo-curso{display:flex;align-items:center;gap:var(--s2);font:700 .72rem/1.5 var(--code);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--s4)}
+.rotulo-curso i{width:1.7rem;height:2px;background:var(--accent)}
+.atlas-portada h1{font:400 clamp(4.5rem,9.3vw,8.35rem)/.87 var(--display);letter-spacing:-.049em;margin:0}
+.atlas-portada h1 em{font:italic 400 1em/.94 var(--display);letter-spacing:-.048em;color:var(--accent)}
+.entradilla{margin:var(--s5) 0;max-width:37ch;color:var(--muted);font:400 clamp(1rem,1.5vw,1.17rem)/1.55 var(--sans)}
+.accion-portada{display:inline-flex;align-items:center;gap:var(--s5);border:0;border-radius:var(--pill);padding:var(--s3) var(--s5);background:var(--ink);color:var(--paper);font:700 .96rem var(--sans)}
+.accion-portada:hover{background:var(--accent);color:var(--button-ink)}.accion-portada span{font-size:1.25em}
+.demo-atlas{margin:0;min-width:0;container-type:inline-size;border-radius:var(--radius);overflow:hidden;background:var(--terminal);color:var(--terminal-ink);box-shadow:var(--lift);border:1px solid var(--line)}
+.lienzo{display:grid;place-items:center;height:clamp(180px,23vw,255px);overflow:hidden;background-color:var(--canvas);background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.tarjeta-demo{width:57%;max-width:268px;aspect-ratio:1.85;position:relative;overflow:hidden;background:var(--base-card);color:var(--proof-ink);border:1.5px solid var(--proof-ink);box-shadow:4px 5px 0 var(--proof-ink);transform:rotate(0deg);transition:transform var(--medium) var(--ease)}
+.tarjeta-demo strong{position:absolute;left:8%;bottom:3%;font:400 clamp(2.5rem,6vw,4.6rem)/1 var(--display);letter-spacing:-.065em}.tarjeta-demo strong span{color:var(--proof-ink)}
+.ondas{position:absolute;width:75%;aspect-ratio:1;right:-20%;top:-66%;border-radius:50%;background:repeating-radial-gradient(circle,var(--proof-ink) 0 3px,transparent 3px 8px)}
+@container(min-width:400px){.ondas{top:-68%;width:80%}.tarjeta-demo strong{font-size:4.15rem}}
+.demo-titulo{display:flex;justify-content:space-between;align-items:center;padding:var(--s1) var(--s4);border-bottom:1px solid var(--terminal-line);font:400 .76rem var(--code)}
+.demo-titulo i{font-style:normal;color:var(--syntax);margin-right:var(--s2)}.demo-titulo button{background:transparent;color:var(--terminal-ink);border:0;font-size:1.25rem}
+.demo-codigo{padding:var(--s3) var(--s4) var(--s4);font:400 clamp(.72rem,1.2vw,.86rem)/1.5 var(--code)}
+.demo-codigo div{display:flex;min-height:1.5em}.demo-codigo b{color:var(--numbers);font-weight:400;width:2em}.demo-codigo code{white-space:pre;font:inherit}.demo-codigo [data-regla]{color:var(--syntax)}
+@media(min-width:800px){.atlas-portada{grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}}
+.cifras{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:var(--s4) 0}
+.cifras>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s3);padding:0 var(--s3);color:var(--muted);font:400 clamp(.72rem,1.2vw,.88rem) var(--code)}
+.cifras>div+div{border-left:1px solid var(--line)}.cifras>div:first-child{padding-left:0}
+.cifras strong{color:var(--ink);font:400 clamp(2.1rem,4vw,3.8rem)/1 var(--display);letter-spacing:-.045em;font-variant-numeric:lining-nums tabular-nums}
+@media(min-width:740px){.cifras>div{padding-inline:var(--s6)}}
+
+/* 4. Contraste del contenido existente al cambiar el tema. */
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark] :is(.laboratorio,.videos a,.reto,.comparador section,.comparador header,#zoom header,dialog input,dialog select,.herramientas select){background:var(--surface);color:var(--ink)}
+:root[data-theme=dark] :is(.bajada,.guia p,.videos span,.refs,#estado,#aviso,#cuenta,.reto p,.comparador header span,#objetivoClon,#catalogo>p){color:var(--muted)}
+:root[data-theme=dark] :is(.rotulo,.resultado,pre,.meta span:first-child,#listado a[aria-current],#listado a:hover){background:#353144;color:var(--ink)}
+:root[data-theme=dark] :is(.etiqueta,.videos small,.reto small,#nivelClon){color:var(--secondary)}
+:root[data-theme=dark] :is(.acciones,#revision,.cabIndice,#zoom,.comparador header) button{color:var(--ink);background:var(--surface);border-color:var(--line)}
+:root[data-theme=dark] .acciones #siguiente,:root[data-theme=dark] .acciones #hecha[aria-pressed=true]{color:var(--paper);background:var(--secondary)}
+:root[data-theme=dark] .barra:has(.tema-btn[aria-pressed=true]) .tema-btn{border-color:var(--secondary)}
+:root[data-theme=dark] iframe{color-scheme:light}
+@media(prefers-reduced-motion:no-preference){
+ .atlas-bar button,.accion-portada,.demo-titulo button{transition:transform var(--fast) var(--ease)}
+ .atlas-bar button:active,.accion-portada:active,.demo-titulo button:active{transform:scale(.97)}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--fast);mix-blend-mode:normal}
+}
+@media(prefers-reduced-motion:reduce){.tarjeta-demo{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* Mejora progresiva: la indicación básica de foco funciona también sin nesting. */
+@supports selector(&){.accion-portada{&:focus-visible{outline-offset:5px}}}
+
