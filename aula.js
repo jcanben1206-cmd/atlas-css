@@ -95,12 +95,16 @@ function iniciarEditor() {
     };
     window.require.config({ paths: { vs: base + "vs" }, "vs/nls": { availableLanguages: { "*": "es" } } });
     window.require(["vs/editor/editor.main"], () => {
+      if (window.emmetMonaco) {
+        emmetMonaco.emmetHTML(monaco);
+        emmetMonaco.emmetCSS(monaco);
+      }
       const campo = el("codigo");
       const panel = document.createElement("div");
       panel.className = "editor-monaco";
       campo.after(panel);
       editor = monaco.editor.create(panel, {
-        model: null, theme: "vs-dark", automaticLayout: true,
+        tabCompletion: "on", quickSuggestionsDelay: 70, model: null, theme: "vs-dark", automaticLayout: true,
         minimap: { enabled: false }, fontSize: 14, lineHeight: 22,
         tabSize: 4, insertSpaces: true, detectIndentation: false,
         autoIndent: "full", autoClosingBrackets: "always", autoClosingQuotes: "always",

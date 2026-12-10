@@ -55,8 +55,12 @@ function cargarEditor() {
     }};
     window.require.config({paths:{vs:baseMonaco+"vs"}, "vs/nls":{availableLanguages:{"*":"es"}}});
     window.require(["vs/editor/editor.main"], () => {
+      if (window.emmetMonaco) {
+        emmetMonaco.emmetHTML(monaco);
+        emmetMonaco.emmetCSS(monaco);
+      }
       porId("monacoClon").hidden = false;
-      editor = monaco.editor.create(porId("monacoClon"), {model:null,theme:"vs-dark",automaticLayout:true,
+      editor = monaco.editor.create(porId("monacoClon"), {tabCompletion:"on",quickSuggestionsDelay:70,model:null,theme:"vs-dark",automaticLayout:true,
         minimap:{enabled:false},fontSize:14,lineHeight:22,autoIndent:"full",tabSize:4,insertSpaces:true,
         detectIndentation:false,scrollBeyondLastLine:false,wordWrap:"on",lineNumbersMinChars:2,
         bracketPairColorization:{enabled:true},guides:{indentation:true,bracketPairs:true}});
