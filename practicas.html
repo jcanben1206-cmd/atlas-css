@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clona la página · Atlas CSS</title>
+  <link rel="stylesheet" href="estilos.css?v=monaco1">
+  <link rel="stylesheet" href="practicas.css">
+  <script defer src="retos.js"></script>
+  <script defer src="practicas.js"></script>
+</head>
+<body>
+  <header class="barra"><a href="./" class="marca"><span aria-hidden="true">{ }</span> Atlas CSS</a><nav aria-label="Principal"><a href="./">Lecciones</a><a href="#catalogo">Índice de prácticas</a></nav></header>
+  <main>
+    <section id="catalogo">
+      <p class="etiqueta">PRÁCTICAS DE CSS</p>
+      <h1>Clona la <em>página.</em></h1>
+      <p>Elige una captura, inspecciona el HTML y reproduce el diseño escribiendo tu propia hoja de estilos.</p>
+      <div id="tarjetas"></div>
+    </section>
+    <section id="taller" hidden>
+      <a href="#catalogo">← Todos los retos</a>
+      <p class="etiqueta" id="nivelClon"></p>
+      <h1 id="nombreClon"></h1><p id="objetivoClon"></p>
+      <details id="ayuda"><summary>Ver medidas y colores</summary><p id="pistaClon"></p><p id="paletaClon"></p></details>
+      <div class="comparador">
+        <section><header><h2>Referencia</h2><button id="ampliar">Ampliar captura</button></header><img id="referencia" width="680" height="430" alt=""></section>
+        <section><header><h2>Tu resultado</h2><span>En directo</span></header><div id="visor"><iframe sandbox="" title="Tu página con el CSS que escribes" id="salida" width="680" height="430"></iframe></div></section>
+      </div>
+      <div class="editor"><div class="tabs"><button id="estilo" aria-pressed="true">estilos.css</button><button id="plantilla" aria-pressed="false">index.html · solo lectura</button></div><textarea id="simple" spellcheck="false" aria-label="Editor de CSS"></textarea><div id="monacoClon" hidden></div></div>
+      <p id="aviso" role="status"></p>
+    </section>
+  </main>
+  <dialog id="zoom"><header><h2>Captura de referencia</h2><button id="cerrarZoom">Cerrar ×</button></header><img id="grande" width="680" height="430" alt=""></dialog>
+</body></html>

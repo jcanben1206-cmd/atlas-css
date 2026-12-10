@@ -1,0 +1,21 @@
+[hidden]{display:none!important}
+#catalogo,#taller{padding:36px 0 52px}
+#catalogo>p:not(.etiqueta),#objetivoClon{max-width:70ch;color:#494840}
+#catalogo h1,#taller h1{font-size:clamp(38px,6vw,72px);margin-bottom:16px}
+#tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:30px}
+.reto{border:1px solid var(--borde);border-radius:12px;overflow:hidden;background:#fffdf9;text-decoration:none;transition:box-shadow .15s}
+.reto:hover{box-shadow:0 6px 18px #241d3519;border-color:var(--morado)}
+.reto img,#referencia,#grande{display:block;width:100%;height:auto}.reto div{padding:17px}
+.reto small,#nivelClon{font:700 12px var(--mono);color:var(--morado)}
+.reto h2{font-size:23px;margin:6px 0}.reto p{margin:0;color:#505047;font-size:14px}
+#taller>a{font-size:14px}#nivelClon{margin:20px 0 9px}#ayuda{font-size:14px;margin-bottom:16px}#ayuda p{margin:8px 0}
+.comparador{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.comparador section{border:1px solid var(--borde);background:white;overflow:hidden;border-radius:10px}
+.comparador header,#zoom header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;min-height:44px;background:white;gap:6px}
+.comparador h2,#zoom h2{font-size:18px;margin:0}.comparador button{font-size:12px;padding:4px 8px}.comparador header span,#aviso{font-size:12px;color:#56564d}
+#visor{width:100%;aspect-ratio:680/430;overflow:hidden}
+#salida{width:680px;height:430px;transform-origin:top left;border:0}
+#taller .editor{border-radius:10px;overflow:hidden}#monacoClon,#simple{width:100%;height:330px}
+#simple{padding:15px;background:#1e1e1e;color:white;font:14px/1.6 Consolas,monospace;border:0;display:block}
+#zoom{width:min(95vw,900px);padding:0}#zoom header{position:sticky;top:0}
+@media(max-width:620px){.comparador{grid-template-columns:1fr}#catalogo,#taller{padding-top:22px}}
